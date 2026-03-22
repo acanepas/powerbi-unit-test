@@ -1,0 +1,20 @@
+Test Status =
+VAR _key =
+    SELECTEDVALUE('unit_test_2026_03_21'[Id])
+VAR _expected = SELECTEDVALUE('unit_test_2026_03_21'[Expected Value])
+VAR _actual =
+    SWITCH(
+        _key,
+        0,
+            ROUND(CALCULATE(AVERAGEX(SalesData,[Revenue ($)]), Calendar[YearMonth] = "2025-01", RLS[RLS Sales Rep]="Emma Harris"), 0),
+        1,
+            ROUND(CALCULATE(sumx(SalesData,[Unit Price] * [Quantity]), Calendar[Year] = 2025, Calendar[QuarterLabel]="Q2", RLS[RLS Sales Rep]="Emma Harris"), 0),
+        2,
+            ROUND(CALCULATE(VAR  _SelectedVariable = SELECTEDVALUE('Sales Roster'[Commission (%)])
+var _calc = [Revenue ($)]*_SelectedVariable
+RETURN
+_calc, Calendar[Year] = 2025, Calendar[QuarterLabel]="Q2", RLS[RLS Sales Rep]="Emma Harris"), 0),
+        BLANK()
+    )
+RETURN
+    IF(_actual = _expected, "PASS ✓", "FAIL ✗")

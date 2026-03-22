@@ -1,0 +1,13 @@
+table_name,id,measure,filters,expected,actual,passed,error,dax_query,run_at
+unit_test_2026_03_21,0,AOV,"Calendar[YearMonth] = ""2025-01"", RLS[RLS Sales Rep]=""Emma Harris""",7099,7099.0,True,,"EVALUATE ROW(""Result"", CALCULATE(AVERAGEX(SalesData,[Revenue ($)]),Calendar[YearMonth] = ""2025-01"", RLS[RLS Sales Rep]=""Emma Harris""))",2026-03-22T09:34:06.806589+00:00
+unit_test_2026_03_21,1,Revenue ($),"Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""",743100,743124.0,False,"expected 743100, got 743124.0","EVALUATE ROW(""Result"", CALCULATE(sumx(SalesData,[Unit Price] * [Quantity]),Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""))",2026-03-22T09:34:06.806589+00:00
+unit_test_2026_03_21,2,Commissions ($),"Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""",29725,29725.0,True,,"EVALUATE ROW(""Result"", CALCULATE(VAR  _SelectedVariable = SELECTEDVALUE('Sales Roster'[Commission (%)])
+var _calc = [Revenue ($)]*_SelectedVariable
+RETURN
+_calc,Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""))",2026-03-22T09:34:06.806589+00:00
+unit_test_2026_03_22,0,AOV,"Calendar[YearMonth] = ""2025-01"", RLS[RLS Sales Rep]=""Emma Harris""",7099,7099.0,True,,"EVALUATE ROW(""Result"", CALCULATE(AVERAGEX(SalesData,[Revenue ($)]),Calendar[YearMonth] = ""2025-01"", RLS[RLS Sales Rep]=""Emma Harris""))",2026-03-22T09:34:07.996130+00:00
+unit_test_2026_03_22,1,Revenue ($),"Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""",743100,743124.0,False,"expected 743100, got 743124.0","EVALUATE ROW(""Result"", CALCULATE(sumx(SalesData,[Unit Price] * [Quantity]),Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""))",2026-03-22T09:34:07.996130+00:00
+unit_test_2026_03_22,2,Commissions ($),"Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""",29725,29725.0,True,,"EVALUATE ROW(""Result"", CALCULATE(VAR  _SelectedVariable = SELECTEDVALUE('Sales Roster'[Commission (%)])
+var _calc = [Revenue ($)]*_SelectedVariable
+RETURN
+_calc,Calendar[Year] = 2025, Calendar[QuarterLabel]=""Q2"", RLS[RLS Sales Rep]=""Emma Harris""))",2026-03-22T09:34:07.996130+00:00
