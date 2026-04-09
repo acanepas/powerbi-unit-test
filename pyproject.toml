@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pbi-unit-test"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unit testing framework for Power BI measures"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
+license = "MIT"
 authors = [
     {name = "Angelo"}
 ]
@@ -16,7 +16,6 @@ keywords = ["powerbi", "testing", "dax", "measures"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
@@ -41,8 +40,8 @@ dev = [
 pbi-unit-test = "pbi_unit_test.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/powerbi-unit-tests"
-Repository = "https://github.com/yourusername/powerbi-unit-tests"
+Homepage = "https://github.com/acanepas/powerbi-unit-test"
+Repository = "https://github.com/acanepas/powerbi-unit-test"
 
 [tool.setuptools.packages.find]
 where = ["."]

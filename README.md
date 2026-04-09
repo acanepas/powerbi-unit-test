@@ -17,12 +17,10 @@ The tool connects to the Analysis Services instance that Power BI Desktop runs l
 
 # 
 
-### From source (development)
+### From pip
 
 ```bash
-git clone https://github.com/acanepas/powerbi-unit-test.git
-cd powerbi-unit-test
-pip install -e .
+pip install pbi-unit-test
 ```
 
 The ADOMD.NET client library is bundled with the package, so no additional setup is required.
@@ -48,6 +46,8 @@ Create a calculated table (or a regular table) in your Power BI model with these
 
 Example calculated table:
 
+### DAX
+
 ```dax
 unit_tests_2026_03_22 = DATATABLE(
     "Id", INTEGER,
@@ -61,6 +61,17 @@ unit_tests_2026_03_22 = DATATABLE(
     }
 )
 ```
+
+### Power Query
+
+```
+let
+    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUQrJL0nMUQhOzEktBvKCS/KLUqOd80vzSooqYxVsFWKUQoNjlHQUnIEK8lISi6IjUxOLYm2NDIxMgcrdEnOKU4G0oZGxiamZuZ6FpVKsTrSSEVDI0T+MePMUgDJQI0OKSkEmmhgpxcYCAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Id = _t, Measure = _t, Filters = _t, #"WithRounding?" = _t, #"Expected Value" = _t]),
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Id", Int64.Type}, {"Measure", type text}, {"Filters", type text}, {"WithRounding?", type logical}, {"Expected Value", type number}})
+in
+    #"Changed Type"
+```
+
 
 ## Usage
 

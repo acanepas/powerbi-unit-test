@@ -1,0 +1,3 @@
+table_name,id,measure,filters,expected,actual,passed,error,dax_query,run_at
+unit_test,1,Revenue ($),"SalesData[Brand]=""MobilePlus""",1234567.89,117143833.43000007,False,"expected 1234567.89, got 117143833.43000007","EVALUATE ROW(""Result"", CALCULATE(sumx(SalesData,[Unit Price] * [Quantity]),SalesData[Brand]=""MobilePlus""))",2026-04-09T11:13:38.657520+00:00
+unit_test,2,AOV,"SalesData[Brand]=""MobilePlus"", Calendar[YearMonth] = ""2025-01""",3722.0,3722.0,True,,"EVALUATE ROW(""Result"", CALCULATE(AVERAGEX(SalesData,[Revenue ($)]),SalesData[Brand]=""MobilePlus"", Calendar[YearMonth] = ""2025-01""))",2026-04-09T11:13:38.657520+00:00

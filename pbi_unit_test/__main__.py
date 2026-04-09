@@ -66,6 +66,11 @@ def main() -> None:
         help="CSV file to append test results to (default: test_results.csv).",
     )
     parser.add_argument(
+        "--no-csv",
+        action="store_true",
+        help="Skip writing results to a CSV file.",
+    )
+    parser.add_argument(
         "--force",
         action="store_true",
         help="Re-run tables already recorded in the CSV, replacing their rows.",
@@ -78,7 +83,7 @@ def main() -> None:
     if not table_names:
         sys.exit(1)
 
-    already_recorded = load_csv_results(args.csv)
+    already_recorded = set() if args.no_csv else load_csv_results(args.csv)
     any_failed = False
 
     for table_name in table_names:
@@ -97,13 +102,14 @@ def main() -> None:
                     f.write(measure_dax)
                 print(f"DAX measure written to {args.output_measure}")
 
-        if args.force and table_name in already_recorded:
+        if not args.no_csv and args.force and table_name in already_recorded:
             remove_csv_table(table_name, args.csv)
 
         print(f"\n=== {table_name} ===")
         summary = run_unit_tests(table_name)
         summary.print_report()
-        append_csv_results(summary, table_name, args.csv)
+        if not args.no_csv:
+            append_csv_results(summary, table_name, args.csv)
 
         if summary.failed:
             any_failed = True
